@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mahdi Asfour Portfolio</title>
+<meta name="claude:search" content="A personal engineering portfolio for a mechanical and production engineering student. It presents hardware design projects as case studies with photos, CAD renders, key figures and downloadable reports, plus software projects, experience and contact links. Styled like a technical drawing sheet with ruled title blocks, on a warm stone background with a brick-red accent.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a calm, exact engineering portfolio for recruiters
+   IDEA a technical drawing set: each project is a sheet with a ruled title block
+   PICTURE real photos and CAD renders of the work, framed like drawing views
+   COLOUR stone ground, black ink, brick red for figures and links, white sheets
+   TYPE Schibsted Grotesk throughout, weights for hierarchy
+   LAYOUT intro with figures beside the pod photo; then one sheet per project, stacked on phones */
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--sheet:light-dark(#ffffff,#211e1b);--ink:light-dark(#161412,#ece8e2);--soft:light-dark(#5a554f,#b3aca3);--rule:light-dark(#161412,#5c5650);--hair:light-dark(#cfcac3,#3a3632);--red:light-dark(#c8371e,#ec6a4f)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:var(--red);text-underline-offset:3px}
+img{max-width:100%;display:block}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--hair)}
+nav .wrap{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;padding:12px max(5vw,16px)}
+nav b{font-weight:800;margin-right:auto}
+nav a{color:var(--ink);text-decoration:none;font-weight:500;font-size:15px}
+nav a:hover,nav a:focus-visible{color:var(--red)}
+h1{font-size:clamp(38px,5.4vw,58px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;font-weight:800;text-wrap:balance}
+h2{font-size:clamp(28px,3.4vw,40px);line-height:1.08;letter-spacing:-.02em;margin:0 0 8px;font-weight:800;text-wrap:balance}
+h3{font-size:19px;margin:0 0 4px}
+p{margin:0 0 12px;max-width:68ch}
+.lead{font-size:18px;color:var(--soft)}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,56px);align-items:stretch}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 26px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1.5px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:700;background:var(--sheet)}
+.btn.main{background:var(--ink);color:var(--bg)}
+.btn:hover,.btn:focus-visible{border-color:var(--red);color:var(--red)}
+.btn.main:hover,.btn.main:focus-visible{background:var(--red);color:#fff}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:14px;border-top:2px solid var(--rule)}
+.figs div{padding:12px 12px 4px 0;border-bottom:1px solid var(--hair)}
+.figs strong{display:block;font-size:clamp(24px,2.6vw,32px);font-weight:800;color:var(--red);line-height:1.1;white-space:nowrap}
+.figs span{font-size:14px;color:var(--soft)}
+.view{background:var(--sheet);border:1.5px solid var(--rule);padding:10px;display:flex;flex-direction:column;margin:0}
+.view img{flex:1;width:100%;object-fit:cover;object-position:92% 60%;min-height:280px}
+.hero-view{background:#fff}.hero-view img{object-fit:contain;background:#fff}
+figcaption{font-size:13.5px;color:var(--soft);padding-top:8px;display:flex;justify-content:space-between;gap:12px}
+figcaption b{color:var(--ink);font-weight:700}
+.sheet{background:var(--sheet);border:1.5px solid var(--rule);margin-top:28px}
+.sheet-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding:22px 24px 16px;border-bottom:1.5px solid var(--rule)}
+.sheet-head p{margin:0;color:var(--soft)}
+.tag{font-size:14px;color:var(--soft)}
+.sheet-body{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:16px;border-right:1.5px solid var(--rule);align-content:start}
+.gallery figure{margin:0;border:1px solid var(--hair);background:#fff;display:flex;flex-direction:column}
+.gallery figure.wide{grid-column:1/-1}
+.gallery img{width:100%;height:220px;object-fit:contain;background:#fff}
+.gallery figure.wide img{height:260px}
+.gallery img.photo{object-fit:cover}
+.gallery figcaption{padding:6px 8px;background:var(--sheet);border-top:1px solid var(--hair)}
+.tb{width:100%;border-collapse:collapse}
+.tb th,.tb td{text-align:left;vertical-align:top;padding:12px 16px;border-bottom:1px solid var(--hair)}
+.tb th{width:7.5em;font-size:14px;color:var(--soft);font-weight:500}
+.tb tr:last-child th,.tb tr:last-child td{border-bottom:0}
+.kf{display:grid;grid-template-columns:repeat(auto-fit,minmax(8em,1fr));border-top:1.5px solid var(--rule)}
+.kf div{padding:12px 16px;border-right:1px solid var(--hair)}
+.kf div:last-child{border-right:0}
+.kf strong{display:block;font-size:24px;font-weight:800;line-height:1.15;white-space:nowrap}
+.kf span{font-size:13.5px;color:var(--soft)}
+.dl{display:flex;flex-wrap:wrap;gap:10px;padding:14px 16px;border-top:1.5px solid var(--rule)}
+.soft-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:24px}
+.card{background:var(--sheet);border:1.5px solid var(--rule);padding:20px;display:flex;flex-direction:column}
+.card p{color:var(--soft);font-size:15.5px}
+.card .stack-line{font-size:14px;margin-top:auto;padding-top:10px;border-top:1px solid var(--hair)}
+.cols{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:20px}
+.tl{list-style:none;margin:0;padding:0;border-top:2px solid var(--rule)}
+.tl li{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--hair)}
+.tl time{font-size:14px;color:var(--soft);white-space:nowrap}
+.tl p{margin:2px 0 0;font-size:15px;color:var(--soft)}
+footer{background:var(--ink);color:var(--bg)}
+footer a{color:var(--bg)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 40px;align-items:end}
+footer h2{color:var(--bg)}
+.contact{display:flex;flex-wrap:wrap;gap:8px 28px;font-weight:500}
+.note{font-size:13.5px;color:var(--soft);margin-top:14px}
+@media(max-width:900px){.hero,.sheet-body,.cols{grid-template-columns:minmax(0,1fr)}.gallery{border-right:0;border-bottom:1.5px solid var(--rule)}.view img{min-height:240px;max-height:360px}}
+@media(max-width:600px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}nav .wrap{gap:4px 16px}nav b{width:100%}.gallery{grid-template-columns:minmax(0,1fr)}.gallery img,.gallery figure.wide img{height:200px}.tb th{width:6em;padding:10px 8px 10px 12px}.tb td{padding:10px 12px 10px 4px}.tl li{grid-template-columns:minmax(0,1fr);gap:2px}}
+@media(prefers-reduced-motion:no-preference){.btn{transition:color .15s,border-color .15s,background .15s}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>Mahdi Asfour</b><a href="#hardware">Hardware</a><a href="#software">Software</a><a href="#experience">Experience</a><a href="#contact">Contact</a></div></nav>
+
+<header class="band"><div class="wrap hero">
+  <div>
+    <h1>Mechanical engineer who designs from first principles</h1>
+    <p class="lead">M.Sc. student in Production Engineering and Management at KTH, Stockholm, with a B.Sc. in Mechanical Engineering from KIT. I design hardware with CAD, FEM and hand calculations, and build small Python tools with AI for production data.</p>
+    <div class="links">
+      <a class="btn main" href="#hardware">See the projects</a>
+      <a class="btn" href="https://www.linkedin.com/in/mahdi-asfour-741220245">LinkedIn</a>
+      <a class="btn" href="https://github.com/MahdiS479">GitHub</a>
+    </div>
+    <div class="figs">
+      <div><strong>2nd</strong><span>overall, European Hyperloop Week 2024</span></div>
+      <div><strong>0 W</strong><span>idle power of my brake design, down from ~20 W</span></div>
+      <div><strong>13×</strong><span>FEM safety factor on the brake leg</span></div>
+      <div><strong>175</strong><span>automated tests in my tracker app</span></div>
+    </div>
+  </div>
+  <figure class="view"><img src="img/pod-on-track.jpg" alt="The mu-zero Hyperloop pod Athena in Zürich, with its tilted brake legs and three award trophies in front"><figcaption><b>mu-zero pod Athena, Zürich 2024</b><span>Tilted brake legs: my design</span></figcaption></figure>
+</div></header>
+
+<section class="band" id="hardware" style="padding-top:0"><div class="wrap">
+  <h2>Hardware projects</h2>
+  <p class="lead">Three design projects, each with the full report to download.</p>
+
+  <article class="sheet" id="hyperloop-brake">
+    <div class="sheet-head"><div><h3>Hyperloop pod emergency brake</h3><p>A fail-safe brake that uses the pod's own weight instead of an actuator.</p></div><span class="tag">mu-zero Hyperloop, KIT · 2023–2024 · Team lead, Brakes &amp; Suspension</span></div>
+    <div class="sheet-body">
+      <div class="gallery">
+        <figure class="wide"><img src="img/brake-fbd.jpg" alt="Free-body diagram of the tilted brake leg with forces and the offset angle"><figcaption>Offset angle cancels the bending moment at the bolts</figcaption></figure>
+        <figure><img src="img/brake-leg.jpg" alt="CAD render of the brake leg: three laser-cut sheets between milled blocks, brake pad at the bottom"><figcaption>Leg: 3 sheets, 2 blocks, 1 pad</figcaption></figure>
+        <figure><img class="photo" src="img/drop-tower.jpg" alt="Drop-tower test rig used to impact-test the brake pad"><figcaption>Drop-tower impact test</figcaption></figure>
+        <figure class="wide"><img src="img/brake-fem.jpg" alt="FEM results: displacement contour and first buckling mode"><figcaption>FEM: 0.032 mm deflection, buckling SF 41</figcaption></figure>
+      </div>
+      <div>
+        <table class="tb">
+          <tr><th>Problem</th><td>Stop a 300 kg maglev pod after total power loss, with no electrical or pneumatic energy, within €500. The old solenoid design drew ~20 W all the time.</td></tr>
+          <tr><th>My role</th><td>Owned the redesign end to end: concept, calculations, CAD, FEM, prototype, testing and competition.</td></tr>
+          <tr><th>Approach</th><td>When levitation is cut the pod drops 5 mm onto its rails, so its weight becomes the brake's normal force. A leg tilted 26.6° cancels the bending moment at the bolts, so the structure carries load axially.</td></tr>
+          <tr><th>Result</th><td>The pod stopped within the calculated ~0.45 m. 2nd place overall at European Hyperloop Week 2024; judges cited the brake for simplicity and originality. Reused unchanged in 2025.</td></tr>
+          <tr><th>Tools</th><td>Fusion 360, static and buckling FEM, drop-tower testing, laser cutting and milling</td></tr>
+        </table>
+        <div class="kf"><div><strong>0 W</strong><span>idle power</span></div><div><strong>13.3</strong><span>safety factor</span></div><div><strong>€410</strong><span>of €500 budget</span></div></div>
+        <div class="dl"><a class="btn" href="files/Hyperloop_Brake.pdf">Read the design report (PDF)</a></div>
+      </div>
+    </div>
+  </article>
+
+  <article class="sheet" id="robot-cell">
+    <div class="sheet-head"><div><h3>Robotic bag-handling cell</h3><p>A collaborative robot cell that picks 10 kg foil bags despite leaky, wrinkled surfaces.</p></div><span class="tag">Hardware design challenge · Dec 2025 · Sole designer</span></div>
+    <div class="sheet-body">
+      <div class="gallery">
+        <figure class="wide"><img src="img/gripper.jpg" alt="Render of the custom vacuum gripper with four spring-loaded guide rods"><figcaption>Custom vacuum gripper with level compensator</figcaption></figure>
+        <figure><img src="img/robot-cell.jpg" alt="Render of the collaborative robot arm with the gripper mounted"><figcaption>UR10e with gripper</figcaption></figure>
+        <figure><img src="img/compensator.jpg" alt="Guide rods and springs of the 20 mm level compensator"><figcaption>20 mm level compensator</figcaption></figure>
+      </div>
+      <div>
+        <table class="tb">
+          <tr><th>Problem</th><td>Pick 10 kg foil bags with 1200 mm reach next to people, on the customer's 6 bar air. Wrinkles in the foil leak air and break a normal vacuum seal.</td></tr>
+          <tr><th>My role</th><td>Selected the robot and components, designed the end effector, did the calculations, BOM and report.</td></tr>
+          <tr><th>Approach</th><td>A high-flow vacuum ejector out-pumps the leakage. A soft single-lip 100 mm cup seals on uneven foil, and a spring-guided floating plate absorbs up to 20 mm of stack height variation.</td></tr>
+          <tr><th>Result</th><td>56 kg theoretical holding force for a 10 kg load, a quick-change tool interface and a 12-line BOM ready for build.</td></tr>
+          <tr><th>Tools</th><td>CAD, UR10e, Schmalz SEP HF ejector, GRIP tool changer, suction and spring calculations</td></tr>
+        </table>
+        <div class="kf"><div><strong>5.6×</strong><span>grip safety factor</span></div><div><strong>20 mm</strong><span>compliance stroke</span></div><div><strong>1300 mm</strong><span>robot reach</span></div></div>
+        <div class="dl"><a class="btn" href="files/Robotic_Bag_Handling_Cell.pdf">Read the design report (PDF)</a></div>
+      </div>
+    </div>
+  </article>
+
+  <article class="sheet" id="watch-fire-starter">
+    <div class="sheet-head"><div><h3>Mechanical fire-starter for a watch</h3><p>A survival feature powered only by the watch's 0.5 J mainspring.</p></div><span class="tag">Individual design challenge · 2026</span></div>
+    <div class="sheet-body">
+      <div class="gallery">
+        <figure class="wide"><img src="img/watch-top.jpg" alt="CAD of the watch movement with the added gear train and striker"><figcaption>Movement CAD with the added mechanism</figcaption></figure>
+        <figure><img src="img/watch-iso.jpg" alt="Isometric CAD view of the watch movement"><figcaption>Isometric view</figcaption></figure>
+        <figure><img src="img/watch-gears.jpg" alt="Diagram of the 18:1 compound gear train ending in a partial gear and the striker spring"><figcaption>18:1 train, 120° partial gear</figcaption></figure>
+      </div>
+      <div>
+        <table class="tb">
+          <tr><th>Problem</th><td>Add one survival feature to a mechanical watch using only the energy of one full wind: 0.5 J.</td></tr>
+          <tr><th>Approach</th><td>Screened heat, radio, GPS and UV against the energy budget; only a short burst fits, so fire. Slow load, fast release: an 18:1 gear train cocks a stiff spring, and a partial gear lets it snap a striker across a ferro rod.</td></tr>
+          <tr><th>Result</th><td>~24 N striker force and ~6 m/s scrape speed, above the ignition thresholds. Strike energy (~0.06 J) sits at the low end of the ignition range, which the validation plan tests directly.</td></tr>
+          <tr><th>Tools</th><td>First-principles calculations, watch-movement CAD, material and process selection (LIGA, MIM), validation plan</td></tr>
+        </table>
+        <div class="kf"><div><strong>0.5 J</strong><span>energy budget</span></div><div><strong>~6 m/s</strong><span>striker speed</span></div><div><strong>€40–60</strong><span>added cost at volume</span></div></div>
+        <div class="dl"><a class="btn" href="files/Watch_Fire_Starter.pdf">See the slides (PDF)</a></div>
+      </div>
+    </div>
+  </article>
+</div></section>
+
+<section class="band" id="software" style="padding-top:0"><div class="wrap">
+  <h2>Software projects</h2>
+  <p class="lead">Python tools I specified and built with AI, aimed at production and personal productivity.</p>
+  <div class="soft-grid">
+    <div class="card"><h3>Progress Tracker</h3><p>A time and habit tracker with KPI dashboards, charts and daily targets. I acted as product owner: wrote the spec, planned the milestones and accepted each one after hands-on checks.</p><p class="stack-line">Python · FastAPI · SQLite · HTMX · Chart.js · 175 tests<br><a href="https://github.com/MahdiS479/progress-tracker">github.com/MahdiS479/progress-tracker</a></p></div>
+    <div class="card"><h3>Production data server for AI agents</h3><p>A Model Context Protocol server that plugs shop-floor data into AI agents such as Claude Code. Seven tools calculate OEE, rank bottlenecks, track trends, turn losses into lost minutes and write shift reports. On a sample week the agent finds CNC-02 as the bottleneck at 57.6% OEE, falling every day from 82.4%.</p><p class="stack-line">Python · MCP SDK · Claude Code<br><a href="https://github.com/MahdiS479/production-mcp">github.com/MahdiS479/production-mcp</a></p></div>
+    <div class="card"><h3>Agent-loop</h3><p>An AI agent built from scratch on the Claude API. It reads shop-floor machine data, calculates OEE per machine with exact arithmetic tools and writes reports, asking before every file it writes.</p><p class="stack-line">Python · Claude API tool use · OEE<br><a href="https://github.com/MahdiS479/Agent-loop">github.com/MahdiS479/Agent-loop</a></p></div>
+  </div>
+</div></section>
+
+<section class="band" id="experience" style="padding-top:0"><div class="wrap">
+  <h2>Experience and education</h2>
+  <div class="cols">
+    <ol class="tl">
+      <li><time>Sep 2026</time><div><h3>AI Trainer, content evaluation</h3><p>Mercor, remote. Ranked and rated AI-generated presentation decks with written rationales.</p></div></li>
+      <li><time>Sep 2024 – Feb 2025</time><div><h3>Mechanical Engineering Intern</h3><p>SEW-EURODRIVE, Bruchsal. Designed injection-moulded and punched plastic parts for motor brakes in SolidWorks; prototyping, testing, material evaluation.</p></div></li>
+      <li><time>Oct 2023 – Oct 2024</time><div><h3>Team Lead, Brakes &amp; Suspension</h3><p>mu-zero Hyperloop, Karlsruhe. Brake system from concept to competition; 2nd place overall at European Hyperloop Week 2024.</p></div></li>
+      <li><time>Apr 2023 – Jan 2024</time><div><h3>Student Research Assistant</h3><p>IPEK, KIT. Wear-particle measurement for dry-running clutches; tests, microscopy and MATLAB analysis.</p></div></li>
+      <li><time>Nov 2022 – Mar 2024</time><div><h3>Academic Tutor</h3><p>KIT. CAD (PTC Creo) and engineering mechanics tutorials for first-year students.</p></div></li>
+    </ol>
+    <ol class="tl">
+      <li><time>2026 – now</time><div><h3>M.Sc. Production Engineering and Management</h3><p>KTH Royal Institute of Technology, Stockholm</p></div></li>
+      <li><time>B.Sc.</time><div><h3>Mechanical Engineering, automotive major</h3><p>Karlsruhe Institute of Technology (KIT). Thesis on risk-based carryover and variation in product generations.</p></div></li>
+      <li><time>Certificates</time><div><h3>Google Project Management; Advanced CAD/PDM</h3><p>Top 10% in KIT machine design workshops. English C1, German B1.</p></div></li>
+    </ol>
+  </div>
+</div></section>
+
+<footer class="band" id="contact"><div class="wrap">
+  <div><h2>Get in touch</h2><p>Open to internships and part-time roles in Stockholm.</p></div>
+  <div class="contact"><span>mahdi.asfour2003@gmail.com</span><a href="https://www.linkedin.com/in/mahdi-asfour-741220245">LinkedIn</a><a href="https://github.com/MahdiS479">GitHub</a></div>
+</div></footer>
+</body>
+</html>
